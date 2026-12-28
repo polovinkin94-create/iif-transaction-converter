@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iif-transaction-converter"
+version = "1.1.0"
+description = "Offline IIF AP/AR validation and accounting import review mapping"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+iif-converter = "iif_converter.__main__:main"
+iif-converter-demo = "iif_converter.demo:main"
+
+[tool.setuptools]
+packages = ["iif_converter"]
+include-package-data = false

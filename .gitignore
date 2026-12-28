@@ -1,0 +1,35 @@
+__pycache__/
+*.py[cod]
+.venv/
+.coverage
+.pytest_cache/
+review/
+review-*/
+# Generated fictional or real financial data must stay local; commit only generator code.
+*.iif
+*.IIF
+*.csv
+*.CSV
+*.xlsx
+*.XLSX
+demo/
+demo-*/
+local-data/
+private-research/
+quickbooks-online-demo.json
+destination-manifest.json
+summary.json
+*.tsv
+*.TSV
+*.json
+
+# Packaging and local working files
+build/
+dist/
+*.egg-info/
+*.whl
+*.tar.gz
+private/
+local-output/
+.env
+.env.*

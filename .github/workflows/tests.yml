@@ -1,0 +1,37 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.10', '3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m unittest discover -s tests -v
+
+  package-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install build twine
+      - run: python -m build
+      - run: python -m twine check dist/*
+      - run: python -m pip install --no-deps dist/*.whl
+      - run: |
+          cd "$RUNNER_TEMP"
+          iif-converter-demo --out ci-iif-demo
+          iif-converter ci-iif-demo/clean.iif --out ci-iif-review --adapter quickbooks-online --config ci-iif-demo/quickbooks-online-demo.json
+          set +e
+          iif-converter ci-iif-demo/mixed-errors.iif --out ci-iif-mixed --adapter quickbooks-online --config ci-iif-demo/quickbooks-online-demo.json
+          code=$?
+          set -e
+          test "$code" = 2
