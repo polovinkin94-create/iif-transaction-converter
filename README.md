@@ -1,5 +1,7 @@
 # IIF Transaction Converter
 
+**Verification:** 59/59 local automated tests passed; the initial private GitHub Actions workflow completed successfully. Check Actions for the current workflow status.
+
 [Design & code walkthrough](docs/PROJECT_GUIDE.md) · [Public-source validation](docs/PUBLIC_VALIDATION.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 A local accounting-data utility for validating and converting ordinary accounts-receivable invoices and accounts-payable bills from Intuit Interchange Format (IIF) into normalized review CSVs and destination-specific mappings. The initial destination adapter targets the documented US QuickBooks Online invoice spreadsheet workflow, with a configurable expense-bill review mapper. It is built to add other accounting-system adapters without rewriting source validation.
@@ -96,6 +98,6 @@ Only ordinary tax-free, single-currency, amount-based invoice and expense-bill s
 
 ## Development
 
-`iif_converter/core.py` contains parsing, normalized records and local export. `iif_converter/adapters.py` holds the destination protocol and QBO adapter. `iif_converter/demo.py` generates the fictional inputs/configuration locally. The test suite includes unit, batching, reconciliation, schema and subprocess end-to-end checks. Local Python 3.12 tests pass; a CI matrix is configured for Python 3.10–3.12, not yet executed remotely.
+`iif_converter/core.py` contains parsing, normalized records and local export. `iif_converter/adapters.py` holds the destination protocol and QBO adapter. `iif_converter/demo.py` generates the fictional inputs/configuration locally. The test suite includes unit, batching, reconciliation, schema and subprocess end-to-end checks. Local Python 3.12 tests pass; a CI matrix is configured for Python 3.10–3.12, with the initial private hosted run passing.
 
 Useful feedback and reproducible issue reports are welcome. Keep all financial records, credentials, employer information and generated reports out of contributions.
