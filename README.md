@@ -96,6 +96,8 @@ Only ordinary tax-free, single-currency, amount-based invoice and expense-bill s
 
 [Adapter contract, QuickBooks configuration, and future-system roadmap](docs/ADAPTERS.md) explain the exact implementation and boundaries. [Input schema and validation](docs/INPUT.md) explains the accepted IIF subset.
 
+[Partial invoice import review](docs/PARTIAL_IMPORT_REVIEW.md) shows how to reconcile a fictional interrupted batch without mistaking balanced local output for target posting or retry authorization.
+
 ## Development
 
 `iif_converter/core.py` contains parsing, normalized records and local export. `iif_converter/adapters.py` holds the destination protocol and QBO adapter. `iif_converter/demo.py` generates the fictional inputs/configuration locally. The test suite includes unit, batching, reconciliation, schema and subprocess end-to-end checks. Local Python 3.12 tests pass; a CI matrix is configured for Python 3.10–3.12, with the initial private hosted run passing.
